@@ -1,13 +1,13 @@
 (() => {
-  const passwordHash = 'ad4941386c090ac54142d38b390d313075deff4d873a1c82e3a25540cf611127';
+  const passwordHash = '5597d4bd38517f1dfd65506d9850169ae4a8872b94a758abd82c63a322698b78';
   const lock = document.getElementById('siteLock');
   const form = document.getElementById('siteLockForm');
   const input = document.getElementById('siteLockPassword');
   const error = document.getElementById('siteLockError');
   const digest = async value => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)))].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const unlock = () => { lock?.remove(); document.body.classList.remove('site-locked'); };
-  if (sessionStorage.getItem('poriezki-unlocked') === '1') unlock();
-  form?.addEventListener('submit', async event => { event.preventDefault(); if (await digest(input.value) === passwordHash) { sessionStorage.setItem('poriezki-unlocked', '1'); unlock(); } else { error.hidden = false; input.select(); } });
+  if (sessionStorage.getItem('poriezki-unlocked-20261230') === '1') unlock();
+  form?.addEventListener('submit', async event => { event.preventDefault(); if (await digest(input.value) === passwordHash) { sessionStorage.setItem('poriezki-unlocked-20261230', '1'); unlock(); } else { error.hidden = false; input.select(); } });
 })();
 const $ = id => document.getElementById(id);
 function showCalculationError(message) {
